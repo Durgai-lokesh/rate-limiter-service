@@ -1,0 +1,9 @@
+@baseUrl = http://127.0.0.1:8000
+
+### Health Check
+GET {{baseUrl}}/health
+Accept: application/json
+
+### Test Invalid Endpoint
+GET {{baseUrl}}/this-route-does-not-exist
+Accept: application/json

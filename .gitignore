@@ -1,3 +1,16 @@
 .venv/
 __pycache__/
 scratch_redis.py
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Testing
+.pytest_cache/
+
+# Linting
+.ruff_cache/
+
+# Environment variables
+.env
