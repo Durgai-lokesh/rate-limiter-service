@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app import models
 from app.db import Base, engine, get_db
+from app.auth import get_current_tenant
 
 Base.metadata.create_all(bind=engine)
 
@@ -39,3 +40,7 @@ def create_tenant(body: TenantCreate, db: Session = Depends(get_db)):
         raise HTTPException(status_code=409, detail="Tenant name already exists")
 
     return {"tenant_id": tenant.id, "name": tenant.name, "api_key": raw_key}
+
+@app.get("/ping")
+def ping(tenant: models.Tenant = Depends(get_current_tenant)):
+    return {"tenant": tenant.name, "message": "pong"}

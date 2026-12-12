@@ -1,6 +1,6 @@
 # Multi-tenant Rate Limiting Service
 
-- [ ] Postgres: tenants, hashed API keys, limits
+- [x] Postgres: tenants, hashed API keys, limits
 - [ ] API key auth
 - [ ] Fixed window (Redis + Lua)
 - [ ] Concurrency test
