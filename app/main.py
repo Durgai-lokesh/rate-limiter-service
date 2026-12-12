@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app import models
 from app.db import Base, engine, get_db
 from app.auth import get_current_tenant
+from app.ratelimit import enforce_rate_limit
 
 Base.metadata.create_all(bind=engine)
 
@@ -42,5 +43,5 @@ def create_tenant(body: TenantCreate, db: Session = Depends(get_db)):
     return {"tenant_id": tenant.id, "name": tenant.name, "api_key": raw_key}
 
 @app.get("/ping")
-def ping(tenant: models.Tenant = Depends(get_current_tenant)):
+def ping(tenant: models.Tenant = Depends(enforce_rate_limit)):
     return {"tenant": tenant.name, "message": "pong"}
